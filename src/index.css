@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1a1a2e;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Canvas infinito */
+.canvas-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.canvas-root.dragging {
+  cursor: grabbing;
+}
+
+.canvas-surface {
+  position: absolute;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Fundo branco limpo */
+.canvas-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: #ffffff;
+  z-index: 0;
+}
+
+/* Cards flutuantes no canvas */
+.board-card {
+  background: #ffffff;
+  border: 1px solid #e5e2dc;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 0 0 0 transparent;
+  transition: box-shadow 0.2s ease;
+}
+
+.board-card:hover {
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.folder-item {
+  background: #f7f5f2;
+  border: 1px solid #e5e2dc;
+  border-radius: 10px;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.folder-item:hover {
+  background: #eeeae4;
+  border-color: #d0ccc6;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc8c2; border-radius: 4px; }
+
+@layer components {
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-500 text-white font-medium px-4 py-2 rounded-lg
+           flex items-center gap-2 transition-all duration-150 text-sm cursor-pointer
+           shadow-sm shadow-blue-200;
+  }
+
+  .btn-ghost {
+    @apply text-gray-600 hover:text-gray-900 hover:bg-gray-100 font-medium px-3 py-1.5
+           rounded-lg flex items-center gap-2 transition-all duration-150 text-sm cursor-pointer;
+  }
+
+  .badge {
+    @apply text-xs font-semibold px-2 py-0.5 rounded-full;
+  }
+}
